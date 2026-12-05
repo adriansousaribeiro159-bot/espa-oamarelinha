@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espaço Amarelinha | Presentes Afetivos, Cestas, Buquês & Perfumaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --surface: #ffffff;
+      --surface-soft: #fff8e7;
+      --surface-rose: #fff5f7;
+      --ink: #241b15;
+      --ink-muted: #6e5f54;
+      --border: #f0e4ce;
+      --gold: #eab308;
+      --gold-dark: #ca8a04;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --off: #b91c1c;
+      --off-bg: #fee2e2;
+      --shadow: 0 10px 28px rgba(36, 27, 21, 0.06);
+      --shadow-lg: 0 20px 45px rgba(36, 27, 21, 0.14);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 99px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1f1608;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      color: #fff;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: #3b2d23;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: var(--gold);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-danger {
+      background: var(--off-bg);
+      color: var(--off);
+      border-color: #fecaca;
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 11px;
+      font-size: 11px;
+    }
+
+    .cart-count {
+      background: var(--rose);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 99px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(125deg, #fff8e7 0%, #fff1d0 55%, #ffe8ee 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 13px;
+      max-width: 520px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .highlight-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .highlight-box:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .highlight-box span {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Filter & Search Bar */
+    .catalog-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .cat-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .cat-chip:hover {
+      border-color: var(--gold);
+    }
+
+    .cat-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .search-input {
+      height: 40px;
+      min-width: 240px;
+      padding: 0 15px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid rgba(234, 179, 8, 0.25);
+      border-color: var(--gold-dark);
+    }
+
+    /* Shopee-style Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .product-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .no-photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #fef08a;
+      color: #422006;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .stock-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .stock-pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .stock-pill.off {
+      background: var(--off-bg);
+      color: var(--off);
+    }
+
+    .product-info {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .product-cat {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--amber);
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-price-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--rose);
+    }
+
+    .view-btn-mini {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Admin Panel */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card {
+      margin-top: 18px;
+    }
+
+    .card h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      color: var(--ink-muted);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 13px;
+    }
+
+    .form-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .upload-box {
+      border: 2px dashed #eab308;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .upload-preview {
+      margin-top: 10px;
+      max-height: 170px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .admin-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .admin-list-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .admin-item-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .admin-mini-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .quick-price-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-price-input {
+      width: 86px !important;
+      padding: 6px 8px !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 17, 12, 0.58);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--ink-muted);
+    }
+
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 22px 5%;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 980px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .modal-product-grid { grid-template-columns: 1fr; }
+      .form-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    // ==========================================
+    // DADOS INICIAIS — ESPAÇO AMARELINHA
+    // ==========================================
+    const DEFAULT_STORE = {
+      name: 'Espaço Amarelinha',
+      handle: '@espaco_amarelinha_perfumaria',
+      tagline: 'Presentes afetivos & perfumaria',
+      subtitle: 'Buquês, cestas e momentos especiais feitos com carinho para quem você ama.',
+      city: 'Barra do Corda - MA',
+      whatsapp: '5599984364250',
+      whatsappDisplay: '(99) 98436-4250',
+      adminPin: '' // vazio = acesso direto no botão Admin; se preencher, pede a senha/PIN
+    };
+
+    const CATEGORIES = [
+      'Tudo',
+      'Cestas',
+      'Buquês',
+      'Perfumaria',
+      'Presentes de Luxo',
+      'Balões & Arranjos'
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'ea-1',
+        name: 'Cesta Presente Chocolate & Carinho',
+        category: 'Cestas',
+        price: 89.90,
+        tag: 'Mais pedido',
+        available: true,
+        description: 'Caixa presente com laço delicado, chocolates selecionados e toque afetivo para surpreender em qualquer data.',
+        photo: ''
+      },
+      {
+        id: 'ea-2',
+        name: 'Buquê Especial com Caneca & Chocolates',
+        category: 'Buquês',
+        price: 74.90,
+        tag: 'Novidade',
+        available: true,
+        description: 'Montagem elegante com caneca decorativa, bombons finos e acabamento especial.',
+        photo: ''
+      },
+      {
+        id: 'ea-3',
+        name: 'Kit Perfumaria & Cuidados Diários',
+        category: 'Perfumaria',
+        price: 94.00,
+        tag: 'Destaque',
+        available: true,
+        description: 'Combinação perfumada com fragrância marcante e hidratante para o dia a dia.',
+        photo: ''
+      },
+      {
+        id: 'ea-4',
+        name: 'Presente de Luxo Completo',
+        category: 'Presentes de Luxo',
+        price: 129.90,
+        tag: 'Luxo',
+        available: true,
+        description: 'Presente sofisticado montado sob medida para aniversários, datas especiais e declarações.',
+        photo: ''
+      },
+      {
+        id: 'ea-5',
+        name: 'Arranjo com Balões Personalizados',
+        category: 'Balões & Arranjos',
+        price: 65.00,
+        tag: 'Festa',
+        available: true,
+        description: 'Arranjo temático com balões decorativos para tornar o momento ainda mais inesquecível.',
+        photo: ''
+      },
+      {
+        id: 'ea-6',
+        name: 'Caneca Afetiva & Cuidados',
+        category: 'Cestas',
+        price: 58.00,
+        tag: 'Afeto',
+        available: true,
+        description: 'Opção charmosa com caneca e itens de cuidado pessoal embalados para presente.',
+        photo: ''
+      }
+    ];
+
+    const KEYS = {
+      store: 'ea_store_v1',
+      products: 'ea_products_v1',
+      cart: 'ea_cart_v1'
+    };
+
+    function getStore() {
+      try {
+        return { ...DEFAULT_STORE, ...JSON.parse(localStorage.getItem(KEYS.store) || '{}') };
+      } catch {
+        return { ...DEFAULT_STORE };
+      }
+    }
+
+    function saveStore(data) {
+      localStorage.setItem(KEYS.store, JSON.stringify(data));
+    }
+
+    function getProducts() {
+      const raw = localStorage.getItem(KEYS.products);
+      if (!raw) {
+        localStorage.setItem(KEYS.products, JSON.stringify(DEFAULT_PRODUCTS));
+        return [...DEFAULT_PRODUCTS];
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    function saveProducts(list) {
+      localStorage.setItem(KEYS.products, JSON.stringify(list));
+    }
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.cart) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(KEYS.cart, JSON.stringify(cart));
+    }
+
+    // ==========================================
+    // ESTADO DA INTERFACE
+    // ==========================================
+    let state = {
+      view: 'loja', // 'loja' | 'admin'
+      adminUnlocked: false,
+      category: 'Tudo',
+      search: '',
+      selectedProductId: null,
+      cartOpen: false,
+      editingId: null,
+      form: {
+        name: '',
+        category: 'Cestas',
+        price: '',
+        tag: '',
+        available: true,
+        description: '',
+        photo: ''
+      }
+    };
+
+    function formatBRL(val) {
+      return (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function cleanWaNumber(num) {
+      const digits = String(num || '').replace(/\D/g, '');
+      return digits || DEFAULT_STORE.whatsapp;
+    }
+
+    function buildSingleOrderWhatsapp(product) {
+      const store = getStore();
+      const text =
+        `Olá, *${store.name}*! Vi este item na loja e quero encomendar:\n\n` +
+        `• *Produto:* ${product.name}\n` +
+        `• *Categoria:* ${product.category}\n` +
+        `• *Valor:* ${formatBRL(product.price)}\n\n` +
+        `Pode me passar mais detalhes para pagamento e entrega?`;
+      return `https://wa.me/${cleanWaNumber(store.whatsapp)}?text=${encodeURIComponent(text)}`;
+    }
+
+    function buildCartOrderWhatsapp() {
+      const store = getStore();
+      const cart = getCart();
+      const products = getProducts();
+
+      const lines = cart.map(item => {
+        const prod = products.find(p => p.id === item.id);
+        if (!prod) return null;
+        const subtotal = prod.price * item.qty;
+        return `• ${item.qty}x *${prod.name}* (${formatBRL(subtotal)})`;
+      }).filter(Boolean);
+
+      const total = cart.reduce((acc, item) => {
+        const prod = products.find(p => p.id === item.id);
+        return acc + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      const text =
+        `Olá, *${store.name}*! Gostaria de fazer meu pedido pela loja:\n\n` +
+        lines.join('\n') +
+        `\n\n*Total estimado:* ${formatBRL(total)}\n` +
+        `Aguardo retorno para combinar!`;
+
+      return `https://wa.me/${cleanWaNumber(store.whatsapp)}?text=${encodeURIComponent(text)}`;
+    }
+
+    // ==========================================
+    // RENDERIZAÇÃO
+    // ==========================================
+    function renderTopbar() {
+      const store = getStore();
+      const cartQty = getCart().reduce((sum, i) => sum + i.qty, 0);
+
+      return `
+        <header class="topbar">
+          <div class="brand" onclick="switchView('loja')">
+            <span class="brand-badge">💛</span>
+            <div>
+              <span class="brand-name">${store.name}</span>
+              <small class="brand-sub">${store.handle} · ${store.city}</small>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="btn ${state.view === 'loja' ? 'btn-gold' : 'btn-outline'}" onclick="switchView('loja')">
+              Vitrine
+            </button>
+
+            <button type="button" class="btn ${state.view === 'admin' ? 'btn-dark' : 'btn-outline'}" onclick="switchView('admin')">
+              Painel Admin
+            </button>
+
+            <button type="button" class="btn btn-outline" onclick="toggleCart(true)">
+              Sacola <span class="cart-count">${cartQty}</span>
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderLoja() {
+      const store = getStore();
+      const products = getProducts();
+
+      const filtered = products.filter(p => {
+        const matchCat = state.category === 'Tudo' || p.category === state.category;
+        const q = state.search.trim().toLowerCase();
+        const matchSearch = !q || `${p.name} ${p.category} ${p.description} ${p.tag}`.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const spaceCards = [
+        { title: 'Cestas & Momentos', sub: 'Chocolates, mimos e afeto', cat: 'Cestas' },
+        { title: 'Buquês Especiais', sub: 'Montagens cheias de charme', cat: 'Buquês' },
+        { title: 'Perfumaria', sub: 'Fragrâncias e cuidados', cat: 'Perfumaria' },
+        { title: 'Luxo & Balões', sub: 'Datas e surpresas marcantes', cat: 'Presentes de Luxo' }
+      ];
+
+      return `
+        <section class="hero">
+          <div>
+            <span class="hero-pill">✨ ${store.city} · Encomendas no WhatsApp</span>
+            <h1>${store.tagline}</h1>
+            <p>${store.subtitle}</p>
+            <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+              <a class="btn btn-whatsapp" href="https://wa.me/${cleanWaNumber(store.whatsapp)}" target="_blank" rel="noreferrer">
+                WhatsApp ${store.whatsappDisplay}
+              </a>
+              <button type="button" class="btn btn-outline" onclick="switchView('admin')">
+                Editar Produtos & Fotos
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-highlights">
+            ${spaceCards.map(s => `
+              <div class="highlight-box" onclick="selectCategory('${s.cat}')">
+                <strong>${s.title}</strong>
+                <span>${s.sub}</span>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <div class="catalog-controls">
+          <div class="cat-list">
+            ${CATEGORIES.map(cat => `
+              <button type="button"
+                class="cat-chip ${state.category === cat ? 'active' : ''}"
+                onclick="selectCategory('${cat}')">
+                ${cat}
+              </button>
+            `).join('')}
+          </div>
+
+          <input type="text" class="search-input"
+            placeholder="Buscar cesta, buquê, perfume..."
+            value="${state.search}"
+            oninput="updateSearch(this.value)" />
+        </div>
+
+        ${filtered.length ? `
+          <div class="products-grid">
+            ${filtered.map(p => `
+              <article class="product-card" onclick="openProductModal('${p.id}')">
+                <div class="product-thumb">
+                  ${p.photo
+                    ? `<img src="${p.photo}" alt="${p.name}" />`
+                    : `<div class="no-photo">
+                        <span style="font-size:24px;">🎁</span>
+                        <span>Adicione a foto no Painel Admin</span>
+                      </div>`
+                  }
+                  ${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ''}
+                  <span class="stock-pill ${p.available ? 'ok' : 'off'}">
+                    ${p.available ? 'Disponível' : 'Sob consulta'}
+                  </span>
+                </div>
+
+                <div class="product-info">
+                  <span class="product-cat">${p.category}</span>
+                  <h2 class="product-name">${p.name}</h2>
+                  <div class="product-price-row">
+                    <span class="price-val">${formatBRL(p.price)}</span>
+                    <span class="view-btn-mini">Ver item</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="empty-state">
+            <h3>Nenhum produto encontrado nesse espaço</h3>
+            <p style="margin-top:6px;">Clique em "Tudo" ou cadastre novos produtos no Painel Admin.</p>
+          </div>
+        `}
+      `;
+    }
+
+    function renderAdmin() {
+      const store = getStore();
+
+      if (store.adminPin && !state.adminUnlocked) {
+        return `
+          <div class="card" style="max-width:420px; margin:32px auto;">
+            <h2>Acesso do Painel Admin</h2>
+            <p class="card-sub">Digite a senha configurada para editar os produtos da loja.</p>
+            <form class="form-stack" onsubmit="unlockAdmin(event)">
+              <label class="field">
+                Senha / PIN
+                <input type="password" id="admin-pin-input" required placeholder="Digite a senha" />
+              </label>
+              <button type="submit" class="btn btn-gold">Entrar no Painel</button>
+            </form>
+          </div>
+        `;
+      }
+
+      const products = getProducts();
+      const f = state.form;
+      const isEditing = Boolean(state.editingId);
+
+      return `
+        <div class="admin-grid">
+          <div>
+            <section class="card">
+              <h2>${isEditing ? 'Editar Produto' : 'Adicionar Novo Produto'}</h2>
+              <p class="card-sub">Escolha uma foto, defina o preço e escolha em qual espaço da loja ele vai aparecer.</p>
+
+              <form class="form-stack" onsubmit="handleSaveProduct(event)">
+                <label class="field">
+                  Foto do produto (galeria ou câmera)
+                  <div class="upload-box" onclick="document.getElementById('file-photo').click()">
+                    <div style="font-size:12px; font-weight:800; color:var(--amber);">
+                      📸 Clique aqui para escolher ou trocar a foto
+                    </div>
+                    <div style="font-size:11px; color:var(--ink-muted); margin-top:3px;">
+                      JPG, PNG ou WEBP
+                    </div>
+                    ${f.photo ? `<img src="${f.photo}" alt="Prévia" class="upload-preview" />` : ''}
+                  </div>
+                  <input type="file" id="file-photo" accept="image/*" style="display:none;" onchange="handleFileChange(this)" />
+                </label>
+
+                ${f.photo ? `
+                  <button type="button" class="btn btn-outline btn-sm" onclick="removeFormPhoto()">Remover foto</button>
+                ` : ''}
+
+                <label class="field">
+                  Nome do produto
+                  <input type="text" required placeholder="Ex: Cesta Café da Manhã, Buquê Rosas..."
+                    value="${f.name}"
+                    oninput="state.form.name = this.value" />
+                </label>
+
+                <div class="form-2">
+                  <label class="field">
+                    Espaço / Categoria
+                    <select onchange="state.form.category = this.value">
+                      ${CATEGORIES.filter(c => c !== 'Tudo').map(c => `
+                        <option value="${c}" ${f.category === c ? 'selected' : ''}>${c}</option>
+                      `).join('')}
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    Valor (R$)
+                    <input type="number" step="0.01" min="0" required placeholder="0.00"
+                      value="${f.price}"
+                      oninput="state.form.price = this.value" />
+                  </label>
+                </div>
+
+                <div class="form-2">
+                  <label class="field">
+                    Selo (opcional)
+                    <input type="text" placeholder="Ex: Novidade, Luxo..."
+                      value="${f.tag}"
+                      oninput="state.form.tag = this.value" />
+                  </label>
+
+                  <label class="field">
+                    Status na vitrine
+                    <select onchange="state.form.available = this.value === 'true'">
+                      <option value="true" ${f.available ? 'selected' : ''}>Disponível</option>
+                      <option value="false" ${!f.available ? 'selected' : ''}>Sob consulta / Esgotado</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="field">
+                  Descrição para o cliente ver ao clicar
+                  <textarea placeholder="O que vem na cesta, tamanho do buquê, fragrância..."
+                    oninput="state.form.description = this.value">${f.description}</textarea>
+                </label>
+
+                <div style="display:flex; gap:8px; margin-top:4px;">
+                  <button type="submit" class="btn btn-gold" style="flex:1;">
+                    ${isEditing ? 'Salvar alterações' : 'Publicar na loja'}
+                  </button>
+                  ${isEditing ? `
+                    <button type="button" class="btn btn-outline" onclick="cancelEdit()">Cancelar</button>
+                  ` : ''}
+                </div>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2>Dados da Loja</h2>
+              <p class="card-sub">Personalize o WhatsApp de pedidos, cidade e proteção do painel.</p>
+              <form class="form-stack" onsubmit="handleSaveStore(event)">
+                <div class="form-2">
+                  <label class="field">
+                    Nome da loja
+                    <input type="text" id="cfg-name" value="${store.name}" required />
+                  </label>
+                  <label class="field">
+                    WhatsApp (com DDD)
+                    <input type="text" id="cfg-whatsapp" value="${store.whatsapp}" required />
+                  </label>
+                </div>
+                <div class="form-2">
+                  <label class="field">
+                    Cidade / Local
+                    <input type="text" id="cfg-city" value="${store.city}" required />
+                  </label>
+                  <label class="field">
+                    Senha do Admin (opcional)
+                    <input type="text" id="cfg-pin" value="${store.adminPin}" placeholder="Deixe vazio para acesso livre" />
+                  </label>
+                </div>
+                <label class="field">
+                  Frase principal
+                  <input type="text" id="cfg-tagline" value="${store.tagline}" required />
+                </label>
+                <button type="submit" class="btn btn-dark">Salvar dados da loja</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <h2>Produtos na Loja (${products.length})</h2>
+                <p class="card-sub" style="margin-bottom:0;">Altere o preço direto na caixinha e clique em Salvar ou edite tudo.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="restoreDefaultProducts()">
+                Restaurar exemplos
+              </button>
+            </div>
+
+            <div style="margin-top:16px;">
+              ${products.length ? products.map(p => `
+                <div class="admin-list-item">
+                  <div class="admin-item-main">
+                    ${p.photo
+                      ? `<img src="${p.photo}" alt="${p.name}" class="admin-mini-img" />`
+                      : `<div class="admin-mini-img">Sem foto</div>`
+                    }
+                    <div style="min-width:0;">
+                      <strong style="font-size:13px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</strong>
+                      <small style="font-size:11px; color:var(--ink-muted);">${p.category} · ${p.available ? 'Disponível' : 'Sob consulta'}</small>
+                    </div>
+                  </div>
+
+                  <div class="quick-price-box">
+                    <span style="font-size:11px; font-weight:700; color:var(--ink-muted);">R$</span>
+                    <input type="number" step="0.01" min="0" class="quick-price-input"
+                      id="quick-price-${p.id}" value="${p.price}" />
+                    <button type="button" class="btn btn-gold btn-sm" onclick="quickUpdatePrice('${p.id}')">
+                      Salvar R$
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="editProduct('${p.id}')">
+                      Editar
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">
+                      Excluir
+                    </button>
+                  </div>
+                </div>
+              `).join('') : `
+                <div class="empty-state">
+                  <h3>Nenhum produto cadastrado</h3>
+                  <p>Adicione o primeiro item usando o formulário ao lado.</p>
+                </div>
+              `}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProductModal() {
+      if (!state.selectedProductId) return '';
+      const product = getProducts().find(p => p.id === state.selectedProductId);
+      if (!product) return '';
+
+      return `
+        <div class="modal-backdrop" onclick="closeProductModal(event)">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span class="product-cat">${product.category}</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="state.selectedProductId = null; render();">Fechar ✕</button>
+            </div>
+
+            <div class="modal-product-grid">
+              <div>
+                ${product.photo
+                  ? `<img src="${product.photo}" alt="${product.name}" class="modal-img" />`
+                  : `<div class="modal-img" style="display:grid; place-items:center; color:var(--ink-muted); font-size:12px;">Sem foto cadastrada</div>`
+                }
+              </div>
+
+              <div style="display:grid; gap:12px;">
+                <h2 style="font-family:var(--font-display); font-size:28px; line-height:1.15;">${product.name}</h2>
+                <div style="font-size:24px; font-weight:800; color:var(--rose);">${formatBRL(product.price)}</div>
+                <p style="font-size:13px; color:var(--ink-muted);">${product.description || 'Produto especial do Espaço Amarelinha.'}</p>
+
+                <div style="display:grid; gap:8px; margin-top:6px;">
+                  <a class="btn btn-whatsapp" href="${buildSingleOrderWhatsapp(product)}" target="_blank" rel="noreferrer">
+                    Comprar / Encomendar no WhatsApp
+                  </a>
+                  <button type="button" class="btn btn-gold" onclick="addToCart('${product.id}'); state.selectedProductId = null; toggleCart(true);">
+                    Adicionar à Sacola
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCartModal() {
+      if (!state.cartOpen) return '';
+      const cart = getCart();
+      const products = getProducts();
+
+      const items = cart.map(item => {
+        const prod = products.find(p => p.id === item.id);
+        return prod ? { ...prod, qty: item.qty } : null;
+      }).filter(Boolean);
+
+      const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      return `
+        <div class="modal-backdrop" onclick="toggleCart(false)">
+          <div class="modal-box" style="max-width:480px;" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h2 style="font-family:var(--font-display); font-size:24px;">Sua Sacola de Presentes</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleCart(false)">Fechar ✕</button>
+            </div>
+
+            ${items.length ? `
+              <div>
+                ${items.map(item => `
+                  <div class="cart-row">
+                    <div>
+                      <strong style="font-size:13px; display:block;">${item.name}</strong>
+                      <small style="color:var(--ink-muted);">${formatBRL(item.price)} cada</small>
+                    </div>
+                    <div class="qty-controls">
+                      <button type="button" class="qty-btn" onclick="changeCartQty('${item.id}', -1)">-</button>
+                      <span style="font-weight:700; min-width:18px; text-align:center;">${item.qty}</span>
+                      <button type="button" class="qty-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
+                    </div>
+                  </div>
+                `).join('')}
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:16px; font-weight:800;">
+                  <span>Total</span>
+                  <span style="color:var(--rose);">${formatBRL(total)}</span>
+                </div>
+
+                <div style="display:grid; gap:8px; margin-top:16px;">
+                  <a class="btn btn-whatsapp" href="${buildCartOrderWhatsapp()}" target="_blank" rel="noreferrer">
+                    Finalizar Pedido no WhatsApp
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="clearCart()">
+                    Limpar sacola
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="empty-state">
+                <h3>Sua sacola está vazia</h3>
+                <p style="margin-top:6px;">Clique em qualquer produto da vitrine para adicionar aqui.</p>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // AÇÕES
+    // ==========================================
+    function switchView(v) {
+      state.view = v;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      state.view = 'loja';
+      render();
+    }
+
+    function updateSearch(val) {
+      state.search = val;
+      render();
+    }
+
+    function openProductModal(id) {
+      state.selectedProductId = id;
+      render();
+    }
+
+    function closeProductModal() {
+      state.selectedProductId = null;
+      render();
+    }
+
+    function toggleCart(open) {
+      state.cartOpen = Boolean(open);
+      render();
+    }
+
+    function addToCart(id) {
+      const cart = getCart();
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx !== -1) cart[idx].qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart(cart);
+      render();
+    }
+
+    function changeCartQty(id, delta) {
+      let cart = getCart();
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(cart);
+      render();
+    }
+
+    function clearCart() {
+      saveCart([]);
+      render();
+    }
+
+    function handleFileChange(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.form.photo = ev.target.result;
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeFormPhoto() {
+      state.form.photo = '';
+      render();
+    }
+
+    function resetProductForm() {
+      state.editingId = null;
+      state.form = {
+        name: '',
+        category: 'Cestas',
+        price: '',
+        tag: '',
+        available: true,
+        description: '',
+        photo: ''
+      };
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const list = getProducts();
+      const payload = {
+        name: state.form.name.trim(),
+        category: state.form.category,
+        price: parseFloat(state.form.price) || 0,
+        tag: state.form.tag.trim(),
+        available: Boolean(state.form.available),
+        description: state.form.description.trim(),
+        photo: state.form.photo || ''
+      };
+      if (!payload.name) return;
+
+      if (state.editingId) {
+        const idx = list.findIndex(p => p.id === state.editingId);
+        if (idx !== -1) list[idx] = { ...list[idx], ...payload };
+      } else {
+        list.unshift({ id: 'ea-' + Date.now(), ...payload });
+      }
+
+      saveProducts(list);
+      resetProductForm();
+      render();
+    }
+
+    function quickUpdatePrice(id) {
+      const input = document.getElementById('quick-price-' + id);
+      if (!input) return;
+      const newPrice = parseFloat(input.value);
+      if (isNaN(newPrice) || newPrice < 0) return;
+
+      const list = getProducts();
+      const idx = list.findIndex(p => p.id === id);
+      if (idx !== -1) {
+        list[idx].price = newPrice;
+        saveProducts(list);
+        render();
+      }
+    }
+
+    function editProduct(id) {
+      const prod = getProducts().find(p => p.id === id);
+      if (!prod) return;
+      state.editingId = prod.id;
+      state.form = {
+        name: prod.name,
+        category: prod.category,
+        price: String(prod.price),
+        tag: prod.tag || '',
+        available: Boolean(prod.available),
+        description: prod.description || '',
+        photo: prod.photo || ''
+      };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      resetProductForm();
+      render();
+    }
+
+    function deleteProduct(id) {
+      const updated = getProducts().filter(p => p.id !== id);
+      saveProducts(updated);
+      if (state.editingId === id) resetProductForm();
+      render();
+    }
+
+    function restoreDefaultProducts() {
+      saveProducts([...DEFAULT_PRODUCTS]);
+      resetProductForm();
+      render();
+    }
+
+    function handleSaveStore(e) {
+      e.preventDefault();
+      const current = getStore();
+      const waRaw = document.getElementById('cfg-whatsapp').value.trim();
+      const waDigits = cleanWaNumber(waRaw);
+
+      saveStore({
+        ...current,
+        name: document.getElementById('cfg-name').value.trim() || DEFAULT_STORE.name,
+        whatsapp: waDigits,
+        whatsappDisplay: waRaw || DEFAULT_STORE.whatsappDisplay,
+        city: document.getElementById('cfg-city').value.trim() || DEFAULT_STORE.city,
+        tagline: document.getElementById('cfg-tagline').value.trim() || DEFAULT_STORE.tagline,
+        adminPin: document.getElementById('cfg-pin').value.trim()
+      });
+      render();
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const store = getStore();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === store.adminPin) {
+        state.adminUnlocked = true;
+        render();
+      } else {
+        alert('Senha incorreta.');
+      }
+    }
+
+    function render() {
+      const store = getStore();
+      document.getElementById('app').innerHTML = `
+        ${renderTopbar()}
+        <main class="container">
+          ${state.view === 'admin' ? renderAdmin() : renderLoja()}
+        </main>
+        ${renderProductModal()}
+        ${renderCartModal()}
+        <footer class="footer">
+          <strong>${store.name}</strong> · ${store.handle} · ${store.city} · WhatsApp ${store.whatsappDisplay}
+        </footer>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
